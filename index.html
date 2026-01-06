@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardio AI Global Institute | Leading AI Innovation in Cardiovascular Medicine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-deep: #0A2463;
+            --primary-mid: #1E3A8A;
+            --accent-teal: #06B6D4;
+            --accent-coral: #FB7185;
+            --accent-gold: #FBBF24;
+            --neutral-dark: #1F2937;
+            --neutral-light: #F9FAFB;
+            --neutral-mid: #6B7280;
+            --bg-gradient: linear-gradient(135deg, #0A2463 0%, #1E3A8A 50%, #06B6D4 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--neutral-dark);
+            overflow-x: hidden;
+            background: var(--neutral-light);
+        }
+        
+        /* Animated ECG background */
+        @keyframes pulse {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.3; }
+        }
+        
+        .ecg-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 19px, var(--primary-deep) 19px, var(--primary-deep) 20px),
+                repeating-linear-gradient(90deg, transparent, transparent 19px, var(--primary-deep) 19px, var(--primary-deep) 20px);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(10, 36, 99, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+        
+        .logo {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: var(--accent-teal);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--neutral-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-teal);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-teal);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .cta-nav {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3);
+        }
+        
+        .cta-nav::after {
+            display: none;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--bg-gradient);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-text h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero-text h1 span {
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-text p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        .hero-ctas {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: var(--primary-deep);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-deep);
+        }
+        
+        .hero-visual {
+            position: relative;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s, background 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .stat-number {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* About Institute */
+        .about-institute {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            color: var(--accent-teal);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--neutral-mid);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .pillar-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--bg-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+        
+        .pillar-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .pillar-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pillar-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            margin-bottom: 1rem;
+        }
+        
+        .pillar-description {
+            color: var(--neutral-mid);
+            line-height: 1.7;
+        }
+        
+        /* Featured Program - CAILP */
+        .featured-program {
+            background: linear-gradient(135deg, #0A2463 0%, #1E3A8A 100%);
+            padding: 8rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .featured-program .ecg-pattern {
+            opacity: 0.03;
+        }
+        
+        .program-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .program-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        
+        .program-content h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .program-acronym {
+            color: var(--accent-teal);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+        }
+        
+        .program-tagline {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+        
+        .program-highlights {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--accent-teal);
+            transition: all 0.3s;
+        }
+        
+        .highlight-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+        
+        .highlight-icon {
+            font-size: 1.5rem;
+            color: var(--accent-teal);
+            flex-shrink: 0;
+        }
+        
+        .highlight-text {
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.6;
+        }
+        
+        .highlight-text strong {
+            color: white;
+            font-weight: 700;
+        }
+        
+        .program-details {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .program-cta {
+            margin-top: 3rem;
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        /* Research & Innovation */
+        .research-innovation {
+            padding: 8rem 2rem;
+            background: var(--neutral-light);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .innovation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .innovation-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .innovation-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .innovation-image {
+            height: 250px;
+            background: var(--bg-gradient);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .innovation-content {
+            padding: 2.5rem;
+        }
+        
+        .innovation-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            margin-bottom: 1rem;
+        }
+        
+        .innovation-description {
+            color: var(--neutral-mid);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .innovation-link {
+            color: var(--accent-teal);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+        
+        .innovation-link:hover {
+            gap: 1rem;
+        }
+        
+        /* Global Impact */
+        .global-impact {
+            background: var(--primary-deep);
+            padding: 8rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .impact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .impact-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 5rem;
+        }
+        
+        .impact-header h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .impact-header p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+        
+        .impact-stat {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .impact-stat:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-10px);
+        }
+        
+        .impact-stat-number {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 0.5rem;
+        }
+        
+        .impact-stat-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        
+        /* Partners Network */
+        .partners {
+            padding: 8rem 2rem;
+            background: white;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+            align-items: center;
+        }
+        
+        .partner-logo {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+            filter: grayscale(100%);
+        }
+        
+        .partner-logo:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+        }
+        
+        .partner-logo-text {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+        }
+        
+        /* CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, var(--accent-teal), var(--primary-mid));
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            top: -250px;
+            right: -250px;
+            animation: pulse 6s ease-in-out infinite;
+        }
+        
+        .cta-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-content h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .cta-content p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--primary-deep);
+            padding: 1.25rem 3rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-outline-white {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 1.25rem 3rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-white:hover {
+            background: white;
+            color: var(--primary-deep);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-deep);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-brand p {
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-column h4 {
+            font-family: 'Libre Baskerville', serif;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent-teal);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-ctas {
+                justify-content: center;
+            }
+            
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .innovation-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .impact-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .partners-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .program-content h2 {
+                font-size: 2.5rem;
+            }
+            
+            .impact-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .partners-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="https://cardioailive-home.vercel.app/#about" class="logo" target="_blank" style="text-decoration: none; color: inherit;">
+                Cardio<span>AI</span> Institute
+            </a>
+            <div class="nav-links">
+                <a href="https://cai-about.vercel.app/" target="_blank">About</a>
+                <a href="https://cardioai-leadership-program-overvie.vercel.app/" target="_blank">CAILP Program</a>
+                <a href="https://research-innovation.vercel.app/" target="_blank">Research</a>
+                <a href="https://research-impact-bay.vercel.app/" target="_blank">Impact</a>
+                <a href="https://research-innovation.vercel.app/" target="_blank">Partners</a>
+                <a href="https://cardioai-leadership-program.vercel.app/" class="cta-nav" target="_blank">Apply Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="ecg-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    Transforming Cardiovascular Care Through <span>AI Innovation</span>
+                </h1>
+                <p>
+                    The global leader in advancing artificial intelligence applications for cardiovascular medicine. Join us in shaping the future of cardiac care through cutting-edge research, education, and clinical innovation.
+                </p>
+                <div class="hero-ctas">
+                    <a href="https://cardioai-leadership-program-overvie.vercel.app/" class="btn-primary" target="_blank">Explore CAILP Program</a>
+                    <a href="https://cai-about.vercel.app/" class="btn-secondary" target="_blank">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="stats-grid">
+                    <div class="stat-card" style="animation-delay: 0.7s;">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Research Partners Worldwide</div>
+                    </div>
+                    <div class="stat-card" style="animation-delay: 0.8s;">
+                        <div class="stat-number">100M+</div>
+                        <div class="stat-label">Patient Lives Impacted</div>
+                    </div>
+                    <div class="stat-card" style="animation-delay: 0.9s;">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">AI Solutions Deployed</div>
+                    </div>
+                    <div class="stat-card" style="animation-delay: 1s;">
+                        <div class="stat-number">40+</div>
+                        <div class="stat-label">Countries Reached</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Institute -->
+    <section class="about-institute" id="about">
+        <div class="section-header">
+            <div class="section-tag">Our Mission</div>
+            <h2 class="section-title">Advancing the Convergence of AI and Cardiovascular Medicine</h2>
+            <p class="section-description">
+                The Cardio AI Global Institute brings together world-leading researchers, clinicians, technologists, and innovators to accelerate the development and deployment of AI-powered solutions that transform cardiovascular care delivery and improve patient outcomes globally.
+            </p>
+        </div>
+        
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-icon">🎓</div>
+                <h3 class="pillar-title">Education & Training</h3>
+                <p class="pillar-description">
+                    Developing the next generation of cardiovascular AI leaders through comprehensive executive education programs, specialized certifications, and continuous professional development.
+                </p>
+            </div>
+            
+            <div class="pillar-card">
+                <div class="pillar-icon">🔬</div>
+                <h3 class="pillar-title">Research & Innovation</h3>
+                <p class="pillar-description">
+                    Conducting groundbreaking research in AI applications for cardiac imaging, diagnostics, predictive analytics, and precision medicine to push the boundaries of what's possible.
+                </p>
+            </div>
+            
+            <div class="pillar-card">
+                <div class="pillar-icon">🏥</div>
+                <h3 class="pillar-title">Clinical Implementation</h3>
+                <p class="pillar-description">
+                    Partnering with healthcare systems worldwide to implement evidence-based AI solutions that improve clinical workflows, diagnostic accuracy, and patient outcomes.
+                </p>
+            </div>
+            
+            <div class="pillar-card">
+                <div class="pillar-icon">🤝</div>
+                <h3 class="pillar-title">Global Collaboration</h3>
+                <p class="pillar-description">
+                    Building a worldwide network of academic institutions, healthcare organizations, technology companies, and regulatory bodies to advance cardiovascular AI.
+                </p>
+            </div>
+            
+            <div class="pillar-card">
+                <div class="pillar-icon">📊</div>
+                <h3 class="pillar-title">Data & Standards</h3>
+                <p class="pillar-description">
+                    Establishing best practices, ethical frameworks, and clinical standards for AI in cardiovascular medicine while ensuring data privacy and algorithmic fairness.
+                </p>
+            </div>
+            
+            <div class="pillar-card">
+                <div class="pillar-icon">🌍</div>
+                <h3 class="pillar-title">Health Equity</h3>
+                <p class="pillar-description">
+                    Ensuring equitable access to AI-powered cardiovascular care globally, with special focus on underserved populations and low-resource settings.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Program - CAILP -->
+    <section class="featured-program" id="cailp">
+        <div class="ecg-pattern"></div>
+        <div class="program-container">
+            <div class="program-grid">
+                <div class="program-content">
+                    <div class="program-acronym">CAILP</div>
+                    <h2>Cardio AI Global Leadership Program</h2>
+                    <p class="program-tagline">
+                        A transformative executive education initiative designed to develop visionary leaders who will shape the future of cardiovascular care through artificial intelligence.
+                    </p>
+                    
+                    <div class="program-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon">✓</div>
+                            <div class="highlight-text">
+                                <strong>9-Month Hybrid Program</strong> combining online modules with immersive in-person experiences at Harvard Medical School and leading innovation centers
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">✓</div>
+                            <div class="highlight-text">
+                                <strong>World-Class Faculty</strong> from Harvard Medical School, MIT, Stanford, Mayo Clinic, and industry-leading AI companies
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">✓</div>
+                            <div class="highlight-text">
+                                <strong>Comprehensive Curriculum</strong> covering AI fundamentals, clinical applications, regulatory pathways, business models, and implementation strategies
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">✓</div>
+                            <div class="highlight-text">
+                                <strong>Global Network</strong> connecting you with a cohort of 30-40 cardiovascular AI leaders and lifetime alumni community
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">✓</div>
+                            <div class="highlight-text">
+                                <strong>Innovation Project</strong> develop and implement a real AI solution for cardiovascular care in your organization
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="program-cta">
+                        <a href="https://cardioai-leadership-program.vercel.app/" class="btn-primary" target="_blank">Apply to CAILP</a>
+                        <a href="https://cardioai-brochure.vercel.app/" class="btn-secondary" target="_blank">Download Brochure</a>
+                    </div>
+                </div>
+                
+                <div class="program-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Duration</span>
+                        <span class="detail-value">9 Months</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Format</span>
+                        <span class="detail-value">Hybrid (Online + In-Person)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Time Commitment</span>
+                        <span class="detail-value">8-10 Hours/Week</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Cohort Size</span>
+                        <span class="detail-value">30-40 Participants</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Immersion Locations</span>
+                        <span class="detail-value">Dublin, Ohio (2 Sessions)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Program Start</span>
+                        <span class="detail-value">March 2026</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Investment</span>
+                        <span class="detail-value">$38,000 USD</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Application Deadline</span>
+                        <span class="detail-value">February 15, 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research & Innovation -->
+    <section class="research-innovation" id="research">
+        <div class="section-header">
+            <div class="section-tag">Research & Innovation</div>
+            <h2 class="section-title">Pioneering the Future of Cardiac Care</h2>
+            <p class="section-description">
+                Our research centers and innovation labs are developing breakthrough AI technologies that are transforming how we diagnose, treat, and prevent cardiovascular disease.
+            </p>
+        </div>
+        
+        <div class="innovation-grid">
+            <div class="innovation-card">
+                <div class="innovation-image">🫀</div>
+                <div class="innovation-content">
+                    <h3 class="innovation-title">AI-Powered Cardiac Imaging</h3>
+                    <p class="innovation-description">
+                        Advanced deep learning algorithms for automated echocardiography interpretation, cardiac MRI analysis, and coronary angiography assessment with superhuman accuracy.
+                    </p>
+                    <a href="#" class="innovation-link">
+                        Explore Research →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="innovation-card">
+                <div class="innovation-image">📊</div>
+                <div class="innovation-content">
+                    <h3 class="innovation-title">Predictive Analytics & Risk Stratification</h3>
+                    <p class="innovation-description">
+                        Machine learning models that predict heart failure, sudden cardiac death, and post-operative complications to enable proactive interventions.
+                    </p>
+                    <a href="#" class="innovation-link">
+                        View Publications →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="innovation-card">
+                <div class="innovation-image">⌚</div>
+                <div class="innovation-content">
+                    <h3 class="innovation-title">Wearables & Remote Monitoring</h3>
+                    <p class="innovation-description">
+                        AI-enabled wearable devices for continuous cardiac monitoring, arrhythmia detection, and personalized health insights delivered in real-time.
+                    </p>
+                    <a href="#" class="innovation-link">
+                        Learn More →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="innovation-card">
+                <div class="innovation-image">🧬</div>
+                <div class="innovation-content">
+                    <h3 class="innovation-title">Precision Medicine & Digital Twins</h3>
+                    <p class="innovation-description">
+                        Creating virtual patient models that simulate cardiovascular responses to treatments, enabling personalized therapy optimization.
+                    </p>
+                    <a href="#" class="innovation-link">
+                        Discover More →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Impact -->
+    <section class="global-impact" id="impact">
+        <div class="ecg-pattern"></div>
+        <div class="impact-container">
+            <div class="impact-header">
+                <h2>Driving Global Impact</h2>
+                <p>
+                    Our work is transforming cardiovascular care across continents, improving outcomes for millions of patients worldwide.
+                </p>
+            </div>
+            
+            <div class="impact-stats">
+                <div class="impact-stat">
+                    <div class="impact-stat-number">500+</div>
+                    <div class="impact-stat-label">Published Research Papers</div>
+                </div>
+                
+                <div class="impact-stat">
+                    <div class="impact-stat-number">150+</div>
+                    <div class="impact-stat-label">Clinical Trials Completed</div>
+                </div>
+                
+                <div class="impact-stat">
+                    <div class="impact-stat-number">75+</div>
+                    <div class="impact-stat-label">AI Patents Filed</div>
+                </div>
+                
+                <div class="impact-stat">
+                    <div class="impact-stat-number">1000+</div>
+                    <div class="impact-stat-label">Healthcare Professionals Trained</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="partners" id="partners">
+        <div class="section-header">
+            <div class="section-tag">Our Network</div>
+            <h2 class="section-title">Global Partners in Innovation</h2>
+            <p class="section-description">
+                Collaborating with leading academic institutions, healthcare systems, technology companies, and regulatory bodies worldwide.
+            </p>
+        </div>
+        
+        <div class="partners-grid">
+            <div class="partner-logo">
+                <div class="partner-logo-text">Harvard Medical School</div>
+            </div>
+            <div class="partner-logo">
+                <div class="partner-logo-text">MIT CSAIL</div>
+            </div>
+            <div class="partner-logo">
+                <div class="partner-logo-text">Stanford</div>
+            </div>
+            <div class="partner-logo">
+                <div class="partner-logo-text">Mayo Clinic</div>
+            </div>
+            <div class="partner-logo">
+                <div class="partner-logo-text">Johns Hopkins</div>
+            </div>
+            <div class="partner-logo">
+                <div class="partner-logo-text">Cleveland Clinic</div>
+            </div>
+            <div class="partner-logo">
+                <div class="partner-logo-text">Mass General</div>
+            </div>
+            <div class="partner-logo">
+                <div class="partner-logo-text">Brigham & Women's</div>
+            </div>
+            <div class="partner-logo">
+                <div class="partner-logo-text">FDA</div>
+            </div>
+            <div class="partner-logo">
+                <div class="partner-logo-text">WHO</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="apply">
+        <div class="cta-content">
+            <h2>Ready to Lead the Future of Cardiovascular AI?</h2>
+            <p>
+                Join the next cohort of the Cardio AI Global Leadership Program and become part of a transformative community shaping the future of cardiac care.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://cardioai-leadership-program.vercel.app/" class="btn-white" target="_blank">Apply to CAILP</a>
+                <a href="#" class="btn-outline-white">Schedule a Call</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>CardioAI Institute</h3>
+                    <p>
+                        Leading the global advancement of artificial intelligence in cardiovascular medicine through education, research, and innovation.
+                    </p>
+                    <p style="margin-top: 1.5rem;">
+                        📍 Dublin, Ohio & San Francisco, CA<br>
+                        🌐 www.cardioailive.com<br>
+                        📧 support@cardioailive.com<br>
+                        📞 +1 (614) 967-8728
+                    </p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="https://cardioai-leadership-program-overvie.vercel.app/" target="_blank">CAILP Overview</a></li>
+                        <li><a href="https://cardioai-leadership-program.vercel.app/" target="_blank">CAILP Application</a></li>
+                        <li><a href="https://cardioai-brochure.vercel.app/" target="_blank">Program Brochure</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://research-innovation.vercel.app/" target="_blank">Research</a></li>
+                        <li><a href="https://tech-innovation-psi.vercel.app/" target="_blank">Technology</a></li>
+                        <li><a href="https://research-impact-bay.vercel.app/" target="_blank">Research Impact</a></li>
+                        <li><a href="https://cardioailive.com/press-release" target="_blank">Publications</a></li>
+                        <li><a href="https://hf-use-case.vercel.app/" target="_blank">Case Studies</a></li>
+                        <li><a href="https://cardioailive.com/blog" target="_blank">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/company/101103459/admin/dashboard/" target="_blank">LinkedIn</a></li>
+                        <li><a href="https://cardioailive.com/blog" target="_blank">Newsletter</a></li>
+                    </ul>
+                 </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cardio AI Global Institute. All rights reserved. | <a href="https://cai-privacy.vercel.app/" style="color: rgba(255,255,255,0.8);" target="_blank">Privacy Policy</a> | <a href="https://cai-terms-service.vercel.app/" style="color: rgba(255,255,255,0.8);" target="_blank">Terms of Use</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
